@@ -1,29 +1,18 @@
-[keypad]
-536870954=exp$n
-536870955=look$n
-536870956=up$n
-536870957=inf$n
-536870959=health$n
-536870960=down$n
-536870961=sw$n
-536870962=s$n
-536870963=se$n
-536870964=w$n
-536870965=out$n
-536870966=e$n
-536870967=nw$n
-536870968=n$n
-536870969=ne$n
-553648133=
-603979818=
-603979820=peer up$n
-603979824=peer down$n
-603979825=peer sw$n
-603979826=peer s$n
-603979827=peer se$n
-603979828=peer w$n
-603979829=peer out$n
-603979830=peer e$n
-603979831=peer nw$n
-603979832=peer n$n
-603979833=peer ne$n
+QString KeyboardFilter::toString(Qt::KeyboardModifiers modifiers) {
+    QList<QString> activeModifiers;
+    QMetaEnum m = QMetaEnum::fromType<Qt::KeyboardModifiers>();
+    for(int i; i < m.keyCount(); i++) {
+
+        if(modifiers.testFlag(Qt::KeyboardModifier(m.value(i))))
+            activeModifiers << m.key(i);
+    }
+
+    return "(" + activeModifiers.join("|") + ")";
+}
+
+
+        commandLine->echoText(QString::number(count++) +" Modifier: " + toString(keyEvent->modifiers()) +
+                              "; KeySequence: " + QKeySequence(keyEvent->modifiers()).toString() +
+                              "; Key: " + QKeySequence(keyEvent->modifiers() | keyEvent->key()).toString()  +
+                              "; Code: " + QString::number(keyEvent->key()));
+
